@@ -16,7 +16,7 @@ Binary and permutation problems require different search operators. TREE uses th
 
 ## Structural model
 
-The SAP2000 input model for Part 1 of the Bach Long Vi berth was saved in SAP2000 24.0.0. Access to the project model is subject to the applicable project conditions. If you have access, place a copy named Berth_main.sdb in Structural_Model to use the berth example.
+[Berth_main.sdb](Structural_Model/Berth_main.sdb) is the SAP2000 input model for Part 1 of the Bach Long Vi berth described in Section 5 of the manuscript. The model was saved in SAP2000 24.0.0.
 
 [Sap_Berth_0000_v2.m](Structural_Model/Sap_Berth_0000_v2.m) evaluates candidate section dimensions using MATLAB, SAP2000 and the SM Toolbox. With SAP2000 connected through the SM Toolbox and a working copy of the model open, call `[f,g] = Sap_Berth_0000_v2(X,1)`. Each row of `X` contains the seven section dimensions in metres in the order shown in Tables 14 and 15. The function returns the penalised material cost and displacement in `f` and the positive displacement excess in `g`.
 

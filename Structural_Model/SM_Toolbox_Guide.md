@@ -1,6 +1,6 @@
 # Using SM Toolbox with the berth model
 
-SM Toolbox connects MATLAB to SAP2000 for the berth example. Use Windows with MATLAB and a licensed SAP2000 installation. The project model was saved in SAP2000 24.0.0. If you have access to the model under the applicable project conditions, place a copy named Berth_main.sdb in Structural_Model before running the example.
+SM Toolbox connects MATLAB to SAP2000 for the berth example. Use Windows with MATLAB and a licensed SAP2000 installation. The supplied model was saved in SAP2000 24.0.0.
 
 ## Install SM Toolbox
 
@@ -12,7 +12,7 @@ See the [SM Toolbox author instructions](https://www.mathworks.com/matlabcentral
 
 ## Evaluate one set of berth dimensions
 
-Set the MATLAB current folder to the MOWAA repository root and adjust `sapDir` to match your SAP2000 installation. The example opens a temporary copy of Berth_main.sdb, then calls [Sap_Berth_0000_v2.m](Sap_Berth_0000_v2.m) with the seven section dimensions in metres. The second argument `1` selects reinforcement design.
+Set the MATLAB current folder to the MOWAA repository root and adjust `sapDir` to match your SAP2000 installation. The example opens a temporary copy of [Berth_main.sdb](Berth_main.sdb), then calls [Sap_Berth_0000_v2.m](Sap_Berth_0000_v2.m) with the seven section dimensions in metres. The second argument `1` selects reinforcement design.
 
 ```matlab
 modelDir = fullfile(pwd,'Structural_Model');
