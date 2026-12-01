@@ -1,0 +1,27 @@
+# MOWAA
+
+Sequential MATLAB implementation of the Multiobjective Weighted Average Algorithm (MOWAA) for real-valued benchmarks. The script lists 199 problems from 21 benchmark suites.
+
+## Run
+
+In `Main_MOWAA.m`, the `prob` list groups benchmarks in the style of `MOWAA_04.m`. Set `probnum` to the position of the desired problem in this list. For example, `probnum = 47;` selects `LIRCMOP2`. Run `Main_MOWAA` for one run of the selected problem.
+
+The 25 study problems use 10 decision variables and the reference fronts in `Problems/ReferenceFronts.mat`. The other problems use their native dimensions, bounds and reference fronts. The default settings are 100 candidates, a 100-solution archive, a transition coefficient of 2 and 50,000 function evaluations, including the initial population. For a short test, set `MaxFEs = 1000`. The movement schedule uses a 600-iteration horizon. Tested in MATLAB R2023b with Statistics and Machine Learning Toolbox.
+
+After the run, `REP`, `HV`, `IGD`, `GD` and `FEs` are available in the MATLAB workspace. The figure uses a 2D or 3D objective plot or a parallel-coordinate plot for more than three objectives. Exact HV is available for two and three objectives. For TREE and Sparse_NN, the benchmark supplies no multi-point reference front, so the script plots the returned points and leaves the front-based indicators undefined.
+
+Binary and permutation problems require different search operators. TREE uses the supplied `TREE_CalCon.p` evaluator.
+
+`Main_MOWAA.m` normalizes both fronts using the reference front and calls `HV_metric.m`, `IGD_metric.m` and `GD_metric.m` directly. Each metric function accepts the normalized fronts.
+
+## Structural model
+
+The SAP2000 input model for Part 1 of the Bach Long Vi berth was saved in SAP2000 24.0.0. Access to the project model is subject to the applicable project conditions. If you have access, place a copy named Berth_main.sdb in Structural_Model to use the berth example.
+
+[Sap_Berth_0000_v2.m](Structural_Model/Sap_Berth_0000_v2.m) evaluates candidate section dimensions using MATLAB, SAP2000 and the SM Toolbox. With SAP2000 connected through the SM Toolbox and a working copy of the model open, call `[f,g] = Sap_Berth_0000_v2(X,1)`. Each row of `X` contains the seven section dimensions in metres in the order shown in Tables 14 and 15. The function returns the penalised material cost and displacement in `f` and the positive displacement excess in `g`.
+
+Download the [SM Toolbox installer from MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/79271-sap-matlab). The [SM Toolbox guide](Structural_Model/SM_Toolbox_Guide.md) explains how to install the toolbox, connect MATLAB to SAP2000 and evaluate one set of berth section dimensions.
+
+## Benchmark attribution
+
+The benchmark catalogue uses the legacy PlatEMO-derived classes and supporting datasets. The corresponding source notices and paper citations are retained in the benchmark functions. Please cite Ye Tian, Ran Cheng, Xingyi Zhang, and Yaochu Jin, “PlatEMO: A MATLAB Platform for Evolutionary Multi-Objective Optimization [Educational Forum],” IEEE Computational Intelligence Magazine, 12(4), 73–87, 2017, when using these evaluators.
