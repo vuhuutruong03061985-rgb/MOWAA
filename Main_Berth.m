@@ -26,7 +26,7 @@ SM.App('sap');
 SM.Ver('24');
 sapObject = SM.Helper.CreateObject(sapExe,sapDll); %#ok<NASGU>
 sapModel = SM.SapModel(); %#ok<NASGU>
-SM.ApplicationStart;
+SM.ApplicationStart('Visible',true);
 berthCleanup = onCleanup(@() SM.ApplicationExit(false));
 
 try
