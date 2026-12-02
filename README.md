@@ -14,6 +14,12 @@ Binary and permutation problems require different search operators. TREE uses th
 
 `Main_MOWAA.m` normalizes both fronts using the reference front and calls `HV_metric.m`, `IGD_metric.m` and `GD_metric.m` directly. Each metric function accepts the normalized fronts.
 
+## 942-bar truss
+
+Open [Main_Truss942.m](Main_Truss942.m) in MATLAB and click **Run** for one sequential run. The model uses 59 groups with discrete section areas and checks member stresses against the 400 MPa limit. Each evaluation solves the truss in MATLAB, with the existing stress penalty applied during the search. The final plot and indicators use only feasible nondominated solutions and the reference front supplied for the 942-bar study.
+
+The defaults are 100 candidates, a 200-solution archive, a transition coefficient of 2 and 100,000 function evaluations including initialisation. For a short run, set `MaxFEs = 1000` in the script. The run leaves `REP`, `HV`, `IGD`, `GD` and `FEs` in the workspace. `REP.section_index` contains the selected discrete section indices. This example runs without SAP2000 or SM Toolbox. The evaluator keeps the numerical coordinates used in the study. The original geometry comments give conflicting length units, so the example plots objective values as returned by the evaluator.
+
 ## Structural model
 
 [Berth_main.sdb](Structural_Model/Berth_main.sdb) is the SAP2000 input model for Part 1 of the Bach Long Vi berth described in Section 5 of the manuscript. The model was saved in SAP2000 24.0.0.
