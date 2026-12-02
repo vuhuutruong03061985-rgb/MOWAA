@@ -22,7 +22,7 @@ Binary and permutation problems require different search operators. TREE uses th
 
 **Install SM Toolbox before running `Main_Berth`.** Download the [SM Toolbox installer from MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/79271-sap-matlab) and follow the [installation guide](Structural_Model/SM_Toolbox_Guide.md) to verify that MATLAB can locate it.
 
-Run `[f,g] = Main_Berth` from the repository root to evaluate the existing section dimensions. To evaluate another design, use `[f,g] = Main_Berth(X)` with a row of seven dimensions in metres. If SAP2000 24 is installed elsewhere, set `sapDir` in [Main_Berth.m](Main_Berth.m).
+Open [Main_Berth.m](Main_Berth.m) in MATLAB and click **Run** to evaluate the existing section dimensions. For another design, edit the seven dimensions in `X` in metres before running the script. The results remain in the MATLAB workspace as `f` and `g`. If SAP2000 24 is installed elsewhere, edit `sapDir` in the script.
 
 ## Benchmark attribution
 

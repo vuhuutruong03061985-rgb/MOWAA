@@ -1,9 +1,9 @@
-function [f,g] = Main_Berth(X)
-% Evaluate one berth design. X contains seven section dimensions in metres.
+% Evaluate one berth design with SAP2000.
+clear berthCleanup f g;
+clc;
 
-if nargin == 0
-    X = [0.40 0.90 0.70 0.90 0.70 3.00 1.00];
-end
+% Edit the seven section dimensions in metres.
+X = [0.40 0.90 0.70 0.90 0.70 3.00 1.00];
 validateattributes(X,{'numeric'},{'real','finite','positive','size',[1 7]});
 
 sapDir = 'C:\Program Files\Computers and Structures\SAP2000 24';
@@ -27,14 +27,17 @@ SM.Ver('24');
 sapObject = SM.Helper.CreateObject(sapExe,sapDll); %#ok<NASGU>
 sapModel = SM.SapModel(); %#ok<NASGU>
 SM.ApplicationStart;
-closeSAP = onCleanup(@() SM.ApplicationExit(false)); %#ok<NASGU>
+berthCleanup = onCleanup(@() SM.ApplicationExit(false));
 
-ret = SM.File.OpenFile(modelCopy);
-assert(ret == 0,'Cannot open the model copy (SAP2000 status %d).',ret);
-[f,g] = Sap_Berth_0000_v2(X,1);
+try
+    ret = SM.File.OpenFile(modelCopy);
+    assert(ret == 0,'Cannot open the model copy (SAP2000 status %d).',ret);
+    [f,g] = Sap_Berth_0000_v2(X,1);
+catch ME
+    clear berthCleanup sapModel sapObject;
+    rethrow(ME);
+end
+clear berthCleanup sapModel sapObject;
 
-if nargout == 0
-    fprintf('Objective values after penalties [cost, displacement]: [%.8g, %.8g]\n',f(1),f(2));
-    fprintf('Displacement excess (mm): %.8g\n',g);
-end
-end
+fprintf('Objective values after penalties [cost, displacement]: [%.8g, %.8g]\n',f(1),f(2));
+fprintf('Displacement excess (mm): %.8g\n',g);
