@@ -20,7 +20,9 @@ Binary and permutation problems require different search operators. TREE uses th
 
 [Sap_Berth_0000_v2.m](Structural_Model/Sap_Berth_0000_v2.m) evaluates candidate section dimensions using MATLAB, SAP2000 and the SM Toolbox. With SAP2000 connected through the SM Toolbox and a working copy of the model open, call `[f,g] = Sap_Berth_0000_v2(X,1)`. Each row of `X` contains the seven section dimensions in metres in the order shown in Tables 14 and 15. The function returns the penalised material cost and displacement in `f` and the positive displacement excess in `g`.
 
-Download the [SM Toolbox installer from MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/79271-sap-matlab). The [SM Toolbox guide](Structural_Model/SM_Toolbox_Guide.md) explains how to install the toolbox, connect MATLAB to SAP2000 and evaluate one set of berth section dimensions.
+**Install SM Toolbox before running `Main_Berth`.** Download the [SM Toolbox installer from MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/79271-sap-matlab) and follow the [installation guide](Structural_Model/SM_Toolbox_Guide.md) to verify that MATLAB can locate it.
+
+Run `[f,g] = Main_Berth` from the repository root to evaluate the existing section dimensions. To evaluate another design, use `[f,g] = Main_Berth(X)` with a row of seven dimensions in metres. If SAP2000 24 is installed elsewhere, set `sapDir` in [Main_Berth.m](Main_Berth.m).
 
 ## Benchmark attribution
 
