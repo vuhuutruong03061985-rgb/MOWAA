@@ -18,7 +18,9 @@ Binary and permutation problems require different search operators. TREE uses th
 
 Open [Main_Truss942.m](Main_Truss942.m) in MATLAB and click **Run** for one sequential run. The model uses 59 groups with discrete section areas and checks member stresses against the 400 MPa limit. Each evaluation solves the truss in MATLAB, with the existing stress penalty applied during the search. The final plot and indicators use only feasible nondominated solutions and the reference front supplied for the 942-bar study.
 
-The defaults are 100 candidates, a 200-solution archive, a transition coefficient of 2 and 100,000 function evaluations including initialisation. For a short run, set `MaxFEs = 1000` in the script. The run leaves `REP`, `HV`, `IGD`, `GD` and `FEs` in the workspace. `REP.section_index` contains the selected discrete section indices. This example runs without SAP2000 or SM Toolbox. The evaluator keeps the numerical coordinates used in the study. The original geometry comments give conflicting length units, so the example plots objective values as returned by the evaluator.
+The defaults are 100 candidates, a 200-solution archive, a transition coefficient of 2 and 100,000 function evaluations including initialisation. For a short run, set `MaxFEs = 1000` in the script. The run leaves `REP`, `HV`, `IGD`, `GD` and `FEs` in the workspace. `REP.section_index` contains the selected discrete section indices. This example runs without SAP2000 or SM Toolbox.
+
+**Units.** The geometry in Fig. 2 of the manuscript is shown in metres (m). In the evaluator, section areas are specified in m², density in kg/m³, and the elastic modulus and allowable stress in Pa. The stored nodal coordinates are annotated in inches and passed directly to the finite-element solver. The final-front plot uses the objective values returned by the evaluator.
 
 ## Structural model
 
