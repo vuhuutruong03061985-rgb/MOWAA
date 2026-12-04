@@ -26,7 +26,7 @@ The defaults are 100 candidates, a 200-solution archive, a transition coefficien
 
 [Berth_main.sdb](Structural_Model/Berth_main.sdb) is the SAP2000 input model for Part 1 of the Bach Long Vi berth described in Section 5 of the manuscript. The model was saved in SAP2000 24.0.0.
 
-[Sap_Berth_0000_v2.m](Structural_Model/Sap_Berth_0000_v2.m) evaluates candidate section dimensions using MATLAB, SAP2000 and the SM Toolbox. With SAP2000 connected through the SM Toolbox and a working copy of the model open, call `[f,g] = Sap_Berth_0000_v2(X,1)`. Each row of `X` contains the seven section dimensions in metres in the order shown in Tables 14 and 15. The function returns the penalised material cost and displacement in `f` and the positive displacement excess in `g`.
+[Sap_Berth_0000_v2.m](Structural_Model/Sap_Berth_0000_v2.m) evaluates candidate section dimensions using MATLAB, SAP2000 and the SM Toolbox. With SAP2000 connected through the SM Toolbox and a working copy of the model open, call `[f,g] = Sap_Berth_0000_v2(X,1)`. Each row of `X` contains the seven section dimensions in metres in the order shown in Tables 11 and 12. The function returns the penalised material cost and displacement in `f` and the positive displacement excess in `g`.
 
 **Install SM Toolbox before running `Main_Berth`.** Download the [SM Toolbox installer from MATLAB Central](https://www.mathworks.com/matlabcentral/fileexchange/79271-sap-matlab) and follow the [installation guide](Structural_Model/SM_Toolbox_Guide.md) to verify that MATLAB can locate it.
 
